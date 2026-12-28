@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="hi" data-theme="day">
+ <head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Naam Jap · नाम जप</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&amp;family=Noto+Sans+Devanagari:wght@400;500;600;700;800&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+  <style>
+:root,[data-theme="day"]{--bg-base:#FDF8F0;--bg-radial:radial-gradient(circle at 12% 10%,rgba(230,81,0,.14),transparent 44%),radial-gradient(circle at 88% 88%,rgba(201,154,46,.16),transparent 46%),radial-gradient(circle at 50% 50%,rgba(255,143,0,.06),transparent 60%);--card-bg:rgba(255,252,246,.78);--card-border:rgba(201,154,46,.30);--card-shadow:0 24px 60px -22px rgba(120,56,8,.22),0 4px 14px -4px rgba(120,56,8,.08);--text-main:#24160B;--text-secondary:#5E3D1F;--text-muted:#8C6846;--saffron:#E65100;--saffron-2:#FF8F00;--gold:#C99A2E;--gold-2:#F2C94C;--gold-soft:rgba(201,154,46,.13);--accent-soft:rgba(230,81,0,.11);--accent-glow:rgba(230,81,0,.42);--pill-bg:rgba(201,154,46,.10);--input-bg:rgba(255,255,255,.9);--btn-text:#FFFDF8;--ring-track:rgba(201,154,46,.18);--mandala-opacity:.07;--danger:#B91C1C;--ok:#15803D}
+    [data-theme="night"]{--bg-base:#08070F;--bg-radial:radial-gradient(circle at 18% 12%,rgba(245,200,107,.16),transparent 44%),radial-gradient(circle at 82% 84%,rgba(255,123,41,.18),transparent 46%),radial-gradient(circle at 50% 45%,#120E1D 0%,#08070F 72%);--card-bg:rgba(22,18,36,.72);--card-border:rgba(245,200,107,.22);--card-shadow:0 28px 72px -18px rgba(0,0,0,.85),0 0 42px -10px rgba(245,200,107,.14),0 0 0 1px rgba(245,200,107,.10);--text-main:#FFF8EE;--text-secondary:#F0DFC2;--text-muted:#D4B98E;--saffron:#FF7B29;--saffron-2:#E65100;--gold:#F5C86B;--gold-2:#D49B35;--gold-soft:rgba(245,200,107,.15);--accent-soft:rgba(255,123,41,.18);--accent-glow:rgba(255,123,41,.5);--pill-bg:rgba(245,200,107,.10);--input-bg:rgba(12,10,22,.78);--btn-text:#1A0E04;--ring-track:rgba(245,200,107,.2);--mandala-opacity:.12;--danger:#FF8A80;--ok:#69F0AE}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    html,body{width:100%;min-height:100dvh;background-color:var(--bg-base);background-image:var(--bg-radial);color:var(--text-main);font-family:"Plus Jakarta Sans","Noto Sans Devanagari",system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased;transition:background-color .35s ease,color .35s ease;overflow-x:hidden}
+    button,input{font-family:inherit}
+    .hidden{display:none!important}
+    .font-sacred{font-family:"Cinzel","Noto Sans Devanagari",serif}
+    .aura-orb{position:fixed;border-radius:50%;filter:blur(72px);pointer-events:none;z-index:0;opacity:.42}
+    .aura-orb-1{width:min(46vw,380px);height:min(46vw,380px);top:-10%;left:-8%;background:var(--saffron);animation:orbFloat1 18s ease-in-out infinite alternate}
+    .aura-orb-2{width:min(44vw,360px);height:min(44vw,360px);bottom:-12%;right:-8%;background:var(--gold);animation:orbFloat2 22s ease-in-out infinite alternate}
+    @keyframes orbFloat1{from{transform:translate(0,0) scale(1)}to{transform:translate(45px,35px) scale(1.12)}}
+    @keyframes orbFloat2{from{transform:translate(0,0) scale(1.06)}to{transform:translate(-40px,-30px) scale(.94)}}
+    .mandala-bg{position:fixed;inset:0;pointer-events:none;z-index:0;display:grid;place-items:center;overflow:hidden;opacity:var(--mandala-opacity);transition:opacity .4s ease}
+    .mandala-bg svg{width:min(92vw,720px);height:min(92vw,720px);color:var(--gold);animation:slowSpin 60s linear infinite}
+    @keyframes slowSpin{to{transform:rotate(360deg)}}
+    .app-shell{position:relative;z-index:1;width:100%;max-width:780px;min-height:100dvh;margin:0 auto;padding:clamp(8px,1.4vh,14px) clamp(10px,2.4vw,18px) 18px;display:flex;flex-direction:column;gap:clamp(8px,1.6vh,14px)}
+    /* Certificate view hugs its content: no viewport-sized empty gap below the card. */
+    .app-shell.certificate-mode{min-height:0;height:auto;justify-content:flex-start;gap:10px;padding-bottom:10px}
+    .app-shell.certificate-mode .stage{flex:0 0 auto;min-height:0;height:auto}
+    .app-shell.certificate-mode .screen{min-height:0}
+    .app-shell.certificate-mode .footer-note{margin:0;padding-top:2px}
+    .top-header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;background:var(--card-bg);border:1px solid var(--card-border);border-radius:999px;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);box-shadow:0 10px 26px -14px rgba(0,0,0,.16)}
+    .brand{display:flex;align-items:center;gap:8px;min-width:0}
+    .brand-icon{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--btn-text);display:grid;place-items:center;font-family:"Noto Sans Devanagari",serif;font-weight:800;font-size:1.05rem;flex-shrink:0;box-shadow:0 4px 12px var(--accent-glow)}
+    .brand-name{font-size:clamp(.92rem,2.6vw,1.1rem);font-weight:800;letter-spacing:.02em;white-space:nowrap}
+    .header-controls{display:flex;align-items:center;gap:6px;flex-shrink:0}
+    .toggle-pill{display:inline-flex;align-items:center;gap:5px;padding:7px 12px;border-radius:999px;border:1px solid var(--card-border);background:var(--pill-bg);color:var(--text-main);font-size:.78rem;font-weight:700;cursor:pointer;transition:transform .15s ease,background .2s ease;white-space:nowrap}
+    .toggle-pill:hover{background:var(--gold-soft)}
+    .toggle-pill:active{transform:scale(.95)}
+    .toggle-pill svg{width:15px;height:15px;flex:none}
+    .stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+    .step-btn{min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 6px;border-radius:999px;border:1px solid var(--card-border);background:var(--card-bg);color:var(--text-muted);font-size:clamp(.68rem,1.9vw,.8rem);font-weight:700;cursor:pointer;transition:all .22s ease;white-space:nowrap;overflow:hidden}
+    .step-btn:disabled{opacity:.55;cursor:default}
+    .step-num{width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:.7rem;background:var(--pill-bg);color:var(--text-muted);flex-shrink:0}
+    .step-btn.active{background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--btn-text);border-color:transparent;box-shadow:0 8px 18px -8px var(--accent-glow)}
+    .step-btn.active .step-num{background:rgba(255,255,255,.26);color:var(--btn-text)}
+    .step-btn.done{border-color:var(--gold);color:var(--saffron)}
+    .step-btn.done .step-num{background:var(--gold-soft);color:var(--saffron)}
+    @media (max-width:480px){.step-label-text{display:none}.step-btn{padding:6px 4px}.step-btn.active .step-label-text{display:inline}}
+    .stage{flex:1;display:flex;flex-direction:column;justify-content:center}
+    .screen{display:none;width:100%;max-width:580px;margin:0 auto;flex-direction:column;gap:clamp(10px,1.8vh,16px);background:var(--card-bg);border:1px solid var(--card-border);border-radius:clamp(20px,3vw,28px);padding:clamp(16px,2.6vh,28px) clamp(16px,2.8vw,26px);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);box-shadow:var(--card-shadow);animation:screenIn .36s cubic-bezier(.22,1,.36,1) both}
+    .screen.on{display:flex}
+    @keyframes screenIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+    .screen-head{text-align:center}
+    .screen-title{font-size:clamp(1.2rem,3.4vw,1.75rem);font-weight:800;line-height:1.2;margin-bottom:4px;background:linear-gradient(135deg,var(--saffron),var(--gold));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+    .screen-sub{font-size:clamp(.78rem,2vw,.9rem);color:var(--text-secondary);line-height:1.45;max-width:520px;margin:0 auto}
+    .form-label{display:block;font-size:.78rem;font-weight:700;color:var(--text-secondary);margin-bottom:-6px;letter-spacing:.02em}
+    .input-field{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--card-border);background:var(--input-bg);color:var(--text-main);font-size:.96rem;font-weight:600;outline:none;transition:border-color .2s,box-shadow .2s}
+    .input-field::placeholder{color:var(--text-muted);font-weight:500}
+    .input-field:focus{border-color:var(--saffron);box-shadow:0 0 0 3px var(--accent-soft)}
+    .btn-primary{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 22px;border-radius:14px;border:none;background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--btn-text);font-size:.95rem;font-weight:800;cursor:pointer;box-shadow:0 12px 24px -10px var(--accent-glow);transition:transform .16s ease,filter .2s ease;text-align:center}
+    .btn-primary::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 25%,rgba(255,255,255,.28) 50%,transparent 75%);transform:translateX(-120%);animation:btnShimmer 4.2s ease-in-out infinite}
+    @keyframes btnShimmer{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+    .btn-primary:hover{filter:brightness(1.05)}
+    .btn-primary:active{transform:scale(.97)}
+    .btn-primary:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+    .btn-primary:disabled::after{display:none}
+    .btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:11px 16px;border-radius:14px;border:1.5px solid var(--card-border);background:var(--pill-bg);color:var(--text-main);font-size:.88rem;font-weight:700;cursor:pointer;transition:background .2s ease,transform .15s ease;text-align:center}
+    .btn-secondary:hover{background:var(--gold-soft)}
+    .btn-secondary:active{transform:scale(.97)}
+    .nav-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}
+    .nav-footer .btn-primary{flex:1;max-width:260px;margin-left:auto}
+    .hero-om{width:82px;height:82px;margin:0 auto;border-radius:50%;background:radial-gradient(circle,var(--gold-soft) 0%,var(--accent-soft) 68%,transparent 100%);border:1.5px solid var(--card-border);display:grid;place-items:center;font-family:"Noto Sans Devanagari",serif;font-size:2.6rem;line-height:1;color:var(--saffron);box-shadow:0 12px 30px -10px var(--accent-glow);animation:floatEmblem 4s ease-in-out infinite}
+    @keyframes floatEmblem{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+    .disclaimer-box{padding:10px 13px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--card-border);font-size:.76rem;line-height:1.45;color:var(--text-secondary);text-align:center}
+    .selected-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-radius:14px;background:var(--gold-soft);border:1px solid var(--card-border)}
+    .selected-preview-meta{font-size:.68rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--text-muted)}
+    .selected-preview-name{font-size:clamp(.9rem,2.4vw,1.04rem);font-weight:800;color:var(--saffron);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:56vw}
+    .selected-preview-badge{padding:5px 11px;border-radius:999px;background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--btn-text);font-size:.76rem;font-weight:800;border:none;cursor:pointer;flex-shrink:0}
+    .search-voice-bar{display:flex;gap:8px}
+    .search-wrap{position:relative;flex:1;min-width:0}
+    .search-wrap svg{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--text-muted);pointer-events:none}
+    .search-wrap .input-field{padding-left:36px;padding-top:10px;padding-bottom:10px;font-size:.9rem}
+    .voice-set-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:0 14px;border-radius:14px;border:1.5px solid var(--card-border);background:var(--pill-bg);color:var(--saffron);font-size:.82rem;font-weight:800;cursor:pointer;white-space:nowrap}
+    .deity-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;min-height:0}
+    @media (max-width:520px){.deity-grid{grid-template-columns:1fr}}
+    .search-empty-hint{display:flex;align-items:center;justify-content:center;padding:10px 12px;border-radius:14px;border:1px dashed var(--card-border);background:var(--pill-bg);color:var(--text-muted);font-size:.82rem;text-align:center}
+    .deity-chip{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:9px 10px;border-radius:14px;border:1.5px solid var(--card-border);background:var(--input-bg);color:var(--text-main);cursor:pointer;transition:all .18s ease}
+    .deity-chip:hover{border-color:var(--saffron);transform:translateY(-1px)}
+    .deity-chip .hi{font-size:.98rem;font-weight:700;line-height:1.2}
+    .deity-chip .en{font-size:.74rem;color:var(--text-muted);margin-top:2px}
+    .own-row{display:flex;gap:8px;flex-wrap:wrap}
+    .own-row .btn-secondary{flex:1}
+    .voice-card{border:1px dashed var(--card-border);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center}
+    .said{font-size:1.2rem;font-weight:800;color:var(--saffron);overflow-wrap:anywhere}
+    .live-txt{font-size:.84rem;color:var(--text-muted);min-height:1.3em;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .voice-actions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+    .goal-section{border-top:1px solid var(--card-border);padding-top:12px}
+    .goal-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+    .goal-pill{min-height:64px;padding:8px;border-radius:14px;border:1.5px solid var(--card-border);background:var(--input-bg);color:var(--text-main);font-size:1.05rem;font-weight:800;cursor:pointer;transition:all .16s ease}
+    .goal-pill:hover{border-color:var(--saffron)}
+    .goal-pill.on{background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--btn-text);border-color:transparent;box-shadow:0 8px 18px -8px var(--accent-glow)}
+    .custom-row{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;flex-wrap:wrap}
+    .goal-custom-input{width:150px;padding:9px 12px;font-size:.88rem;text-align:center}
+    .mantra-display{font-size:clamp(1.2rem,3.8vw,1.8rem);font-weight:800;color:var(--saffron);line-height:1.2;overflow-wrap:anywhere}
+    .mantra-sub{font-size:.8rem;color:var(--text-muted);font-weight:600}
+    .ctr{text-align:center;align-items:center}
+    .ring-wrap{position:relative;width:clamp(170px,30vh,250px);height:clamp(170px,30vh,250px);margin:0 auto;display:grid;place-items:center}
+    .ring-svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+    .ring-track{fill:none;stroke:var(--ring-track);stroke-width:10}
+    .ring-progress{fill:none;stroke:url(#ringGrad);stroke-width:10;stroke-linecap:round;transition:stroke-dashoffset .5s cubic-bezier(.22,1,.36,1)}
+    .ring-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+    .count-num{font-size:clamp(2.6rem,7vh,3.8rem);font-weight:800;line-height:1;color:var(--text-main);font-variant-numeric:tabular-nums;transition:transform .16s ease,color .16s ease}
+    .count-num.bump{transform:scale(1.18);color:var(--saffron)}
+    .count-target{font-size:.82rem;font-weight:700;color:var(--text-muted);margin-top:4px}
+    .status-pill{display:inline-flex;align-items:center;gap:9px;padding:8px 16px;border-radius:999px;background:var(--pill-bg);border:1px solid var(--card-border);font-size:.86rem;font-weight:700;color:var(--text-secondary);max-width:100%}
+    .dot{width:10px;height:10px;border-radius:50%;background:var(--text-muted);flex:none}
+    .dot.live{background:var(--saffron);box-shadow:0 0 0 0 var(--accent-glow);animation:ping 1.6s infinite}
+    @keyframes ping{0%{box-shadow:0 0 0 0 var(--accent-glow)}70%{box-shadow:0 0 0 12px transparent}100%{box-shadow:0 0 0 0 transparent}}
+    .heard-pill{display:inline-flex;align-items:center;justify-content:center;min-height:30px;max-width:100%;padding:5px 14px;border-radius:999px;background:var(--pill-bg);border:1px solid var(--card-border);font-size:.8rem;font-weight:600;color:var(--text-secondary);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .counter-controls{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+    #s-cert{align-items:center}
+    .cert-box{width:100%;display:flex;justify-content:center}
+    .cert-box canvas{width:100%;max-width:640px;height:auto;display:block;border-radius:14px;box-shadow:0 24px 50px -22px var(--accent-glow)}
+    .certBtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+    .certBtns .wide{grid-column:1/-1}
+    .certBtns .btn-primary,.certBtns .btn-secondary{width:100%}
+    .footer-note{text-align:center;font-size:.74rem;color:var(--text-muted);letter-spacing:.04em;padding-bottom:4px}
+    .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:linear-gradient(135deg,var(--saffron),var(--gold));color:var(--btn-text);padding:12px 20px;border-radius:999px;font-weight:700;z-index:99;opacity:0;transition:opacity .3s;max-width:90vw;text-align:center;pointer-events:none}
+    .toast.show{opacity:1}
+    .bit{position:fixed;top:-24px;width:9px;height:14px;z-index:50;border-radius:2px;pointer-events:none;animation:fall 2.8s ease-in forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.15}}
+    @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+
+/* ===== Naam Jap 2026 visual refresh ===== */
+:root,[data-theme="day"]{
+  --bg-base:#fbf7ef;
+  --card-bg:rgba(255,253,248,.9);
+  --card-border:rgba(168,126,54,.22);
+  --text-main:#261b16;
+  --text-secondary:#685044;
+  --text-muted:#927b68;
+  --saffron:#a94324;
+  --saffron-2:#d66b31;
+  --gold:#c49a4b;
+  --gold-2:#e5c477;
+  --gold-soft:rgba(196,154,75,.12);
+  --accent-soft:rgba(169,67,36,.09);
+  --accent-glow:rgba(169,67,36,.28);
+  --input-bg:#fffefa;
+}
+[data-theme="night"]{
+  --bg-base:#100d14;
+  --card-bg:rgba(31,25,35,.92);
+  --card-border:rgba(222,184,112,.23);
+  --text-main:#fff8ed;
+  --text-secondary:#e4d4c2;
+  --text-muted:#b7a18a;
+  --saffron:#f08a54;
+  --saffron-2:#d46b3c;
+  --gold:#e1bd73;
+  --gold-2:#f3d99b;
+  --gold-soft:rgba(225,189,115,.13);
+  --accent-soft:rgba(240,138,84,.12);
+  --accent-glow:rgba(240,138,84,.3);
+  --input-bg:#1b1721;
+}
+html,body{scroll-behavior:smooth}
+body{background-attachment:fixed}
+.app-shell{max-width:860px;padding:14px clamp(12px,3vw,26px) 28px;gap:clamp(12px,2vh,20px)}
+.top-header{
+  padding:10px 16px;border-radius:22px;
+  box-shadow:0 14px 34px rgba(38,27,22,.07);
+}
+.brand-icon{width:40px;height:40px;font-size:1.3rem}
+.brand-name{font-size:clamp(1.05rem,3vw,1.3rem);letter-spacing:-.02em}
+.toggle-pill{padding:9px 13px;font-size:.82rem}
+.stepper{gap:8px;padding:3px}
+.step-btn{padding:9px 10px;font-size:.8rem;border-radius:14px}
+.step-num{width:24px;height:24px;font-size:.76rem}
+.stage{justify-content:flex-start;padding:clamp(4px,1vh,12px) 0}
+.screen{
+  max-width:680px;padding:clamp(22px,4vw,36px);
+  border-radius:28px;gap:clamp(14px,2.2vh,20px);
+  box-shadow:0 24px 70px rgba(40,28,20,.09),0 2px 10px rgba(40,28,20,.035);
+}
+.screen-title{font-size:clamp(1.55rem,4vw,2.1rem);letter-spacing:-.035em}
+.screen-sub{font-size:clamp(.9rem,2vw,1rem);line-height:1.65}
+.hero-om{width:98px;height:98px;font-size:3.1rem;margin-bottom:4px}
+.form-label{font-size:.88rem;margin-bottom:-8px}
+.input-field{padding:15px 16px;min-height:52px;font-size:1rem;border-radius:15px}
+.btn-primary{min-height:50px;padding:14px 22px;font-size:1rem;border-radius:15px}
+.btn-secondary{min-height:46px;padding:12px 17px;font-size:.9rem;border-radius:14px}
+.disclaimer-box{font-size:.8rem;line-height:1.65;padding:13px 15px}
+.search-voice-bar{gap:10px}
+.search-wrap .input-field{padding-top:13px;padding-bottom:13px;font-size:.96rem}
+.voice-set-btn{padding:0 17px;border-radius:15px}
+.deity-grid{gap:10px}
+.deity-chip{min-height:66px;padding:12px;border-radius:16px}
+.deity-chip .hi{font-size:1.05rem}
+.deity-chip .en{font-size:.78rem}
+.selected-preview{padding:12px 15px;border-radius:16px}
+.selected-preview-name{font-size:1.05rem}
+.goal-section{padding-top:18px}
+.goal-grid{gap:10px}
+.goal-pill{min-height:72px;border-radius:17px;font-size:1.2rem}
+.goal-custom-input{width:170px}
+.mantra-display{font-size:clamp(1.5rem,4.2vw,2.15rem);line-height:1.45}
+.ring-wrap{width:clamp(210px,34vh,290px);height:clamp(210px,34vh,290px);margin:4px auto}
+.count-num{font-size:clamp(3.2rem,8vh,4.5rem)}
+.count-target{font-size:.9rem}
+.status-pill{padding:10px 16px;font-size:.9rem}
+.heard-pill{min-height:38px;padding:7px 15px;font-size:.86rem}
+.counter-controls{gap:10px}
+.mic-help{
+  width:100%;max-width:520px;padding:11px 14px;border-radius:14px;
+  background:var(--gold-soft);border:1px solid var(--card-border);
+  color:var(--text-secondary);font-size:.8rem;line-height:1.55;text-align:center;
+}
+.mic-help.warn{background:rgba(185,28,28,.07);border-color:rgba(185,28,28,.22)}
+.cert-box canvas{max-width:100%;border-radius:16px;box-shadow:0 24px 56px rgba(77,45,20,.2)}
+.certBtns{gap:11px}
+.footer-note{padding:10px 0 0;text-align:center;letter-spacing:.02em}
+button,a{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.deity-chip:active,.goal-pill:active{transform:scale(.98)}
+@media(max-width:600px){
+  .app-shell{padding:10px 10px 14px;gap:11px}
+  .app-shell.certificate-mode{min-height:0;height:auto;padding-bottom:8px;gap:8px;justify-content:flex-start}
+  .app-shell.certificate-mode .stage{padding:0;flex:0 0 auto;min-height:0;height:auto}
+  .app-shell.certificate-mode #s-cert{gap:10px;padding:18px 14px}
+  .app-shell.certificate-mode .footer-note{margin:0;padding:0;font-size:.68rem}
+  .top-header{padding:9px 11px;border-radius:18px}
+  .brand{gap:8px}.brand-icon{width:36px;height:36px;font-size:1.15rem}
+  .brand-name{font-size:1rem}
+  .toggle-pill{padding:8px 10px;font-size:.72rem;gap:4px}
+  .stepper{gap:5px}
+  .step-btn{min-height:40px;padding:7px 5px}
+  .stage{padding:0}
+  .screen{padding:21px 16px;border-radius:23px;gap:15px}
+  .screen-title{font-size:clamp(1.5rem,6vw,1.85rem)}
+  .screen-sub{font-size:.9rem;line-height:1.6}
+  .hero-om{width:78px;height:78px;font-size:2.55rem}
+  .form-label{font-size:.88rem}
+  .input-field{min-height:52px;font-size:16px}
+  .btn-primary{min-height:50px;font-size:.96rem}
+  .search-voice-bar{flex-direction:column}
+  .voice-set-btn{min-height:46px;width:100%}
+  .deity-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .deity-chip{min-height:68px}
+  .deity-chip .hi{font-size:1rem}
+  .deity-chip .en{font-size:.72rem}
+  .goal-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .goal-pill{min-height:58px}
+  .custom-row{display:grid;grid-template-columns:1fr auto}
+  .goal-custom-input{width:100%}
+  .nav-footer{gap:8px}
+  .nav-footer .btn-primary{max-width:none}
+  .ring-wrap{width:min(66vw,245px);height:min(66vw,245px)}
+  .counter-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+  .counter-controls [data-go]{grid-column:1/-1}
+  .certBtns{grid-template-columns:1fr 1fr}
+  .certBtns .wide{grid-column:1/-1}
+  .mic-help{font-size:.76rem;padding:10px 11px}
+}
+@media(max-width:380px){
+  .app-shell{padding-inline:8px}
+  .screen{padding:18px 13px}
+  .deity-grid{grid-template-columns:1fr 1fr}
+  .step-btn.active .step-label-text{display:none}
+  .certBtns{grid-template-columns:1fr}
+  .certBtns .wide{grid-column:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+
+</style>
+  
+  
+  
+  
+ </head>
+ <body>
+  <div class="aura-orb aura-orb-1" aria-hidden="true"></div>
+  <div class="aura-orb aura-orb-2" aria-hidden="true"></div>
+  <div class="mandala-bg" aria-hidden="true">
+   <svg viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.7">
+    <circle cx="100" cy="100" r="92" /><circle cx="100" cy="100" r="76" stroke-dasharray="3 3" /><circle cx="100" cy="100" r="58" /><circle cx="100" cy="100" r="34" />
+    <g>
+     <path d="M100 8 C118 40,118 60,100 100 C82 60,82 40,100 8Z" /><path d="M100 192 C118 160,118 140,100 100 C82 140,82 160,100 192Z" /><path d="M8 100 C40 82,60 82,100 100 C60 118,40 118,8 100Z" /><path d="M192 100 C160 82,140 82,100 100 C140 118,160 118,192 100Z" /><path d="M35 35 C68 42,78 58,100 100 C58 78,42 68,35 35Z" /><path d="M165 165 C132 158,122 142,100 100 C142 122,158 132,165 165Z" /><path d="M165 35 C158 68,142 78,100 100 C122 58,132 42,165 35Z" /><path d="M35 165 C42 132,58 122,100 100 C78 142,68 158,35 165Z" />
+    </g>
+   </svg>
+  </div>
+  <div class="app-shell" id="appShell">
+   <header class="top-header">
+    <div class="brand">
+     <div class="brand-icon" aria-hidden="true">ॐ</div>
+     <span class="brand-name font-sacred">Naamjapweb</span>
+    </div>
+    <div class="header-controls">
+     <button id="langBtn" type="button" class="toggle-pill" aria-label="Language"></button> <button id="themeBtn" type="button" class="toggle-pill" aria-label="Theme"> 
+      <svg id="icoSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+       <circle cx="12" cy="12" r="4" /><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+      </svg> 
+      <svg id="icoMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">
+       <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" />
+      </svg> 
+      <span id="themeLabel"></span> 
+     </button>
+    </div>
+   </header>
+   <nav class="stepper" aria-label="Progress">
+    <button type="button" class="step-btn" data-idx="0"><span class="step-num">1</span><span class="step-label-text" data-k="st1"></span></button> <button type="button" class="step-btn" data-idx="1"><span class="step-num">2</span><span class="step-label-text" data-k="st2"></span></button> <button type="button" class="step-btn" data-idx="2"><span class="step-num">3</span><span class="step-label-text" data-k="st3"></span></button> <button type="button" class="step-btn" data-idx="3"><span class="step-num">4</span><span class="step-label-text" data-k="st4"></span></button>
+   </nav>
+   <main class="stage">
+    <!-- 1. Name -->
+    <section class="screen" id="s-name">
+     <div class="hero-om" aria-hidden="true">ॐ</div>
+     <div class="screen-head">
+      <h1 class="screen-title font-sacred" data-k="s1_h"></h1>
+      <p class="screen-sub" data-k="s1_p"></p>
+     </div>
+     <label class="form-label" for="nameIn" data-k="nameLabel"></label> <input id="nameIn" class="input-field" data-kp="ph_name" maxlength="40" autocomplete="name"> <button id="toDeity" type="button" class="btn-primary" style="width:100%" data-k="next"></button>
+     <div class="disclaimer-box" data-k="disclaimer"></div>
+    </section>
+    <!-- 2. Deity -->
+    <section class="screen" id="s-deity">
+     <div class="screen-head">
+      <h2 class="screen-title font-sacred" data-k="s2_h"></h2>
+      <p class="screen-sub" data-k="s2_p"></p>
+     </div>
+     <div class="selected-preview hidden" id="chipWrap">
+      <div style="min-width:0">
+       <div class="selected-preview-meta" data-k="selectedLabel"></div>
+       <div id="chipName" class="selected-preview-name"></div>
+      </div>
+      <button id="chip" type="button" class="selected-preview-badge">✕</button>
+     </div>
+     <div class="search-voice-bar">
+      <div class="search-wrap">
+       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <circle cx="11" cy="11" r="8" /><path d="M21 21l-4.35-4.35" />
+       </svg>
+       <input id="search" class="input-field" data-kp="ph_search" autocomplete="off" autocapitalize="off" spellcheck="false">
+      </div>
+      <button id="voiceOpen" type="button" class="voice-set-btn" data-k="own_voice"></button>
+     </div>
+     <div id="results" class="deity-grid"></div>
+     <div id="noMatch" class="search-empty-hint hidden" data-k="no_match"></div>
+     <div class="own-row">
+      <button id="ownOpen" type="button" class="btn-secondary" data-k="own_type"></button>
+     </div>
+     <div class="own-row hidden" id="ownBox">
+      <input id="ownIn" class="input-field" data-kp="own_ph" maxlength="60" autocomplete="off" style="flex:1;min-width:0"> <button id="ownSave" type="button" class="btn-primary sm" data-k="choose"></button>
+     </div>
+     <div class="voice-card hidden" id="voiceBox">
+      <span class="status-pill"><span class="dot" id="capDot"></span><span id="capMic"></span></span>
+      <div class="said" id="capText"></div>
+      <div class="live-txt" id="capLive"></div>
+      <div class="voice-actions">
+       <button id="capUse" type="button" class="btn-primary sm" data-k="voice_use" disabled></button> <button id="capAgain" type="button" class="btn-secondary" data-k="voice_again"></button> <button id="capClose" type="button" class="btn-secondary" data-k="voice_close"></button>
+      </div>
+     </div>
+     <div class="nav-footer">
+      <button type="button" class="btn-secondary" data-go="name" data-k="back"></button> <button id="toCount" type="button" class="btn-primary" data-k="next" disabled></button>
+     </div>
+    </section>
+    <!-- 3. Count -->
+    <section class="screen" id="s-count">
+     <div class="screen-head">
+      <h2 class="screen-title font-sacred" data-k="s3_h"></h2>
+      <p class="screen-sub" data-k="s3_p"></p>
+     </div>
+     <div class="goal-section">
+      <div class="goal-grid" id="presets">
+       <button type="button" class="num goal-pill" data-n="51">51</button> <button type="button" class="num goal-pill" data-n="108">108</button> <button type="button" class="num goal-pill" data-n="501">501</button> <button type="button" class="num goal-pill" data-n="1008">1008</button>
+      </div>
+      <div class="custom-row">
+       <input id="numIn" class="input-field goal-custom-input" type="number" inputmode="numeric" min="1" max="100000" data-kp="custom_ph"> <button id="numSet" type="button" class="btn-secondary" data-k="choose"></button>
+      </div>
+     </div>
+     <div class="nav-footer">
+      <button type="button" class="btn-secondary" data-go="deity" data-k="back"></button> <button id="toCounter" type="button" class="btn-primary" data-k="start" disabled></button>
+     </div>
+    </section>
+    <!-- 4. Counter -->
+    <section class="screen ctr" id="s-counter">
+     <p class="mantra-display" id="ctrChant"></p>
+     <div class="ring-wrap">
+      <svg class="ring-svg" viewBox="0 0 200 200" aria-hidden="true">
+       <defs>
+        <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+         <stop offset="0%" stop-color="#E65100" /><stop offset="100%" stop-color="#C99A2E" />
+        </linearGradient>
+       </defs>
+       <circle class="ring-track" cx="100" cy="100" r="88" /> <circle class="ring-progress" id="prog" cx="100" cy="100" r="88" stroke-dasharray="552.92" stroke-dashoffset="552.92" />
+      </svg>
+      <div class="ring-center">
+       <div class="count-num" id="cnt">0</div>
+       <div class="count-target" id="ofTxt"></div>
+      </div>
+     </div>
+     <span class="status-pill"><span class="dot" id="micDot"></span><span id="micTxt"></span></span>
+     <div class="mic-help" id="micHelp" role="status"></div>
+     <div class="heard-pill" id="liveTxt"></div>
+     <div class="counter-controls">
+      <button id="pauseBtn" type="button" class="btn-secondary"></button> <button id="resetBtn" type="button" class="btn-secondary" data-k="reset"></button> <button type="button" class="btn-secondary" data-go="count" data-k="back"></button>
+     </div>
+    </section>
+    <!-- 5. Certificate -->
+    <section class="screen" id="s-cert">
+     <div class="screen-head">
+      <p class="screen-sub" data-k="cert_sub"></p>
+      <h2 class="screen-title font-sacred" data-k="cert_h"></h2>
+     </div>
+     <div class="cert-box" id="certBox"></div>
+     <div class="certBtns">
+      <a id="certLink" class="btn-primary wide" target="_blank" rel="noopener" data-k="cert_open"></a> <button id="shareBtn" type="button" class="btn-secondary" data-k="share"></button> <button id="waBtn" type="button" class="btn-secondary" data-k="whatsapp"></button> <button id="copyBtn" type="button" class="btn-secondary wide" data-k="copy"></button> <button id="newBtn" type="button" class="btn-primary wide" data-k="new"></button>
+     </div>
+    </section>
+   </main>
+   <div class="footer-note" data-k="footer"></div>
+  <script>
+/* ---------- helpers: spelling-proof name matching ---------- */
+const DEV={'अ':'a','आ':'a','इ':'i','ई':'i','उ':'u','ऊ':'u','ऋ':'ri','ए':'e','ऐ':'ai','ओ':'o','औ':'au','क':'k','ख':'kh','ग':'g','घ':'gh','ङ':'n','च':'ch','छ':'chh','ज':'j','झ':'jh','ञ':'n','ट':'t','ठ':'th','ड':'d','ढ':'dh','ण':'n','त':'t','थ':'th','द':'d','ध':'dh','न':'n','प':'p','फ':'ph','ब':'b','भ':'bh','म':'m','य':'y','र':'r','ल':'l','व':'v','श':'sh','ष':'sh','स':'s','ह':'h','ा':'a','ि':'i','ी':'i','ु':'u','ू':'u','ृ':'ri','ॄ':'ri','े':'e','ै':'ai','ो':'o','ौ':'au','ं':'n','ँ':'n','ः':'h','ॐ':'om','ॅ':'e','ॉ':'o','्':'','़':'','ड़':'d','ढ़':'dh'};
+function romanize(s){return Array.from(String(s)).map(ch=>DEV[ch]??ch).join('')}
+function sk(w){
+  let s=w.replace(/c/g,'k').replace(/q/g,'k').replace(/x/g,'ks').replace(/w/g,'v').replace(/z/g,'j').replace(/f/g,'p');
+  if(!s) return '';
+  s=s[0]+s.slice(1).replace(/h/g,'');        // ignore aspirates: Radhe = Radha = Radhey
+  s=s.replace(/[aeiouy]/g,'');              // ignore vowels: Krishna = Krishn = Krsna
+  return s.replace(/(.)\1+/g,'$1');
+}
+function wordsOf(text){
+  const r=romanize(text).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+  return r.split(/[^a-z]+/).map(sk).filter(Boolean);
+}
+function lev(a,b){
+  if(a===b) return 0; const m=a.length,n=b.length; if(!m) return n; if(!n) return m;
+  let prev=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1))}prev=cur}
+  return prev[n];
+}
+
+/* ---------- deities (about 100, each with spelling variants) ---------- */
+const RAW=[
+["राधे कृष्ण","Radhe Krishna","Radhey Krsna","Radhe Krishn","Radha Krishna"],
+["हरे कृष्ण","Hare Krishna","Hare Krsna","Krishna Krishna"],
+["श्री कृष्ण","Shri Krishna","Krishna","Krisna"],
+["गोविंद","Govind","Govinda","Gobind"],
+["गोपाल","Gopal","Gopala","Gopaal"],
+["माधव","Madhav","Madhava","Madhay"],
+["केशव","Keshav","Keshava","Kesav"],
+["मुरारी","Murari","Murare","Muraari"],
+["गिरधारी","Giridhari","Girdhari","Giridhar"],
+["मोहन","Mohan","Mohana","Mohun"],
+["नंदलाल","Nandlal","Nandlala","Nand Lal"],
+["बांके बिहारी","Banke Bihari","Bankey Bihari","Banke Behari"],
+["लड्डू गोपाल","Laddu Gopal","Laddoo Gopal","Ladoo Gopal"],
+["श्याम","Shyam","Shyam Baba","Sham"],
+["कान्हा जी","Kanha Ji","Kanha","Kanhaiya"],
+["वासुदेव","Vasudev","Vasudeva","Vasudeo"],
+["दामोदर","Damodar","Damodara","Damodar Hari"],
+["जगन्नाथ","Jagannath","Jagnath","Jagannatha"],
+["विट्ठल","Vitthal","Vithal","Vitthala"],
+["श्री हरि","Shri Hari","Hari","Shree Hari"],
+["नारायण","Narayan","Narayana","Naaraayan"],
+["विष्णु","Vishnu","Visnu","Vishnoo"],
+["राम जी","Ram Ji","Ram","Raam"],
+["श्री राम","Shri Ram","Sri Ram","Shree Ram"],
+["सीताराम","Sita Ram","Siya Ram","Sitaram"],
+["जय श्री राम","Jai Shri Ram","Jai Shree Ram","Jay Shri Ram"],
+["रामलला","Ram Lalla","Ramlala","Ram Lala"],
+["राम दरबार","Ram Darbar","Ram Darbaar","Ram Durbar"],
+["राम नाम","Ram Naam","Ram Nam","Ram Naam Japa"],
+["हनुमान","Hanuman","Hanumaan","Hanumana"],
+["बजरंग बली","Bajrang Bali","Bajrangbali","Bajrang Bhali"],
+["संकट मोचन","Sankat Mochan","Sankat Mochan Hanuman","Sankatmochan"],
+["मारुति नंदन","Maruti Nandan","Maruti Nandana","Marut Nandan"],
+["रामदूत","Ramdoot","Ram Doot","Ramdut"],
+["बालाजी","Balaji","Bala Ji","Venkatesh Balaji"],
+["वेंकटेश्वर","Venkateshwara","Venkateswara","Venkatesh"],
+["लक्ष्मी नारायण","Lakshmi Narayan","Laxmi Narayan","Lakshminarayana"],
+["लक्ष्मी","Lakshmi","Laxmi","Lakshmee"],
+["सरस्वती","Saraswati","Saraswathi","Sarasvati"],
+["गायत्री माता","Gayatri Mata","Gayatri Maa","Gayatri"],
+["दुर्गा माँ","Durga Maa","Durga Ma","Durga"],
+["जय माता दी","Jai Mata Di","Jai Mata Dee","Jai Mata"],
+["अंबे माँ","Ambe Maa","Ambe Ma","Amba Maa"],
+["काली माँ","Kali Maa","Kali Ma","Kaali"],
+["शेरावाली माँ","Sherawali Maa","Sherawali Ma","Sherawali"],
+["राधा रानी","Radha Rani","Radharani","Radha Raani"],
+["सीता मैया","Sita Maiya","Sita Maiyya","Siya Maiya"],
+["माँ शक्ति","Maa Shakti","Ma Shakti","Shakti"],
+["माता रानी","Mata Rani","Mata Raani","Maata Rani"],
+["छठी मैया","Chhathi Maiya","Chhathi Maya","Chhath Maiya"],
+["अन्नपूर्णा","Annapurna","Annapoorna","Annapurnaa"],
+["माता वैष्णो","Mata Vaishno","Vaishno Devi","Vaishno Maa"],
+["शिव","Shiv","Shiva","Shiv Ji"],
+["महादेव","Mahadev","Mahadeva","Mahadeo"],
+["भोलेनाथ","Bholenath","Bhole Nath","Bholenaath"],
+["शंकर","Shankar","Shanker","Sankar"],
+["शिव शंकर","Shiv Shankar","Shiv Shanker","Shiva Shankara"],
+["ॐ नमः शिवाय","Om Namah Shivaya","Om Namah Shivay","Namah Shivaya"],
+["हर हर महादेव","Har Har Mahadev","Har Har Mahadeva","Har Har Mahadeo"],
+["बम बम भोले","Bam Bam Bhole","Bum Bum Bhole","Bam Bhole"],
+["पार्वती","Parvati","Parvathi","Parvathi Maa"],
+["नंदी","Nandi","Nandi Maharaj","Nandi Ji"],
+["गणेश","Ganesh","Ganesha","Ganesh Ji"],
+["गणपति बप्पा","Ganpati Bappa","Ganapati Bappa","Ganpati Bapa"],
+["विनायक","Vinayak","Vinayaka","Binayak"],
+["सिद्धिविनायक","Siddhivinayak","Siddhi Vinayak","Siddhivinayaka"],
+["कार्तिकेय","Kartikeya","Kartikey","Kartik"],
+["सूर्य देव","Surya Dev","Surya","Surya Narayan"],
+["ब्रह्मा","Brahma","Brahama","Bramha"],
+["ॐ","Om","Aum","Om Shanti"],
+["गायत्री मंत्र","Gayatri Mantra","Gayatri Mantr","Om Bhur Bhuva"],
+["साईं बाबा","Sai Baba","Sai Baaba","Saibaba"],
+["शिरडी साईं","Shirdi Sai","Shirdi Saibaba","Shirdi Sai Baba"],
+["गुरु नानक","Guru Nanak","Guru Nanak Dev","Nanak"],
+["वाहेगुरु","Waheguru","Wahe Guru","Vaheguru"],
+["गुरु गोबिंद सिंह","Guru Gobind Singh","Guru Gobind","Gobind Singh"],
+["महावीर","Mahavir","Mahaveer","Mahavira"],
+["बुद्ध","Buddha","Gautam Buddha","Budha"],
+["महाकाल","Mahakal","Mahakaal","Mahakala"],
+["तुलसी माता","Tulsi Mata","Tulsi Maa","Tulasi"],
+["धन्वंतरि","Dhanvantari","Dhanwantari","Dhanvantri"],
+["परशुराम","Parashuram","Parshuram","Parashurama"],
+["कुबेर देव","Kuber Dev","Kubera","Kuber"],
+["गंगा मैया","Ganga Maiya","Ganga Maiyya","Ganga Maa"],
+["यमुना मैया","Yamuna Maiya","Yamuna Maa","Yamuna"],
+["रुक्मिणी","Rukmini","Rukmani","Rukmini Mata"],
+["गिरिधर गोपाल","Giridhar Gopal","Girdhar Gopal","Giridhar Gopala"],
+["जुगल किशोर","Jugal Kishor","Jugal Kishore","Yugal Kishor"],
+["ठाकुर जी","Thakur Ji","Thakur Jee","Thakurji"],
+["श्रीनाथ जी","Shrinath Ji","Srinathji","Shri Nath Ji"],
+["खाटू श्याम","Khatu Shyam","Khatu Shyaam","Khatushyam"],
+["नंद नंदन","Nand Nandan","Nanda Nandan","Nandnandan"],
+["भैरव","Bhairav","Bhairava","Bhairon"],
+["शनि देव","Shani Dev","Shani","Shanidev"],
+["द्वारकाधीश","Dwarkadhish","Dwarkadhish Ji","Dwarkadhis"],
+["बांके लाल","Banke Lal","Bankey Lal","Banke Laal"],
+["नरसिंह भगवान","Narsingh Bhagwan","Narsimha","Narasimha"],
+["वामन देव","Vaman Dev","Vamana","Vaaman"],
+["कल्कि","Kalki","Kalki Bhagwan","Kalkee"],
+["सती माँ","Sati Maa","Sati Ma","Sati"],
+["पार्श्वनाथ","Parshvanath","Parasvanath","Parshwanath"],
+["नर्मदा मैया","Narmada Maiya","Narmada Maa","Narmada"],
+["जय जिनेन्द्र","Jai Jinendra","Jai Jinendra Dev","Jinendra"],
+["कैलाश पति","Kailash Pati","Kailashpati","Kailash"],
+["हरि ओम","Hari Om","Hari Aum","Hariom"],
+["सत नाम","Sat Naam","Satnam","Sat Nam"],
+["गुरु देव","Guru Dev","Gurudev","Guru"],
+["भगवान","Bhagwan","Bhagwaan","Bhagwan Ji"],
+["ईश्वर","Ishwar","Eshwar","Iswar"],
+["प्रभु","Prabhu","Prabhoo","Prabhu Ji"]
+];
+const DEITIES=RAW.map((d,i)=>{
+  const en=d[1], chant=en.replace(/\s+(Ji|Jee|Maharaj)$/i,'').trim();
+  const cands=[en,...d.slice(2),d[0]].map(c=>{const w=wordsOf(c);return {words:w,joined:w.join('')}});
+  const raw=[en,...d.slice(2)].map(x=>x.toLowerCase().replace(/[^a-z ]/g,''));
+  return {id:i,hi:d[0],en,chant,cands,raw};
+});
+function scoreDeity(d,qs){
+  let best=Infinity;
+  for(const c of d.cands){
+    if(c.words.includes(qs)) best=Math.min(best,0);
+    else if(c.words.some(w=>w.startsWith(qs))) best=Math.min(best,1);
+    else if(c.joined.includes(qs)) best=Math.min(best,2);
+    else if(qs.length>=3 && c.words.some(w=>lev(w,qs)<=1)) best=Math.min(best,3);
+  }
+  return best;
+}
+
+/* ---------- strings ---------- */
+const T={
+ brand:['Naamjapweb','Naamjapweb'],
+ st1:['नाम','Name'], st2:['भगवान और लक्ष्य','Deity & Goal'], st3:['आवाज़ जप','Voice Jap'], st4:['प्रमाण पत्र','Certificate'],
+ nameLabel:['आपका पवित्र नाम (प्रमाण पत्र के लिए)','Your sacred name (for certificate)'],
+ disclaimer:['विनम्र सूचना: आवाज़ पहचान कभी-कभी जप की गिनती चूक सकती है। यह वेबसाइट भक्ति और नाम जप के लिए एक आधुनिक डिजिटल सहायक है।','Humble note: speech recognition may occasionally miss or miscount a chant. This site is a modern digital aid for bhakti and Naam Jap.'],
+ selectedLabel:['चुना गया','Selected'], day:['दिन','Day'], night:['रात','Night'],
+ footer:['Naamjapweb • भक्ति के साथ बनाया गया','Naamjapweb • Made with bhakti'],
+ s1_h:['नाम जप आरंभ करें','Begin Sacred Naam Jap'],
+ s1_p:['अपनी आवाज़ से जप करें, मन को एकाग्र करें, और अपना आध्यात्मिक प्रमाण पत्र पाएं।','Chant with your voice, focus your mind, and receive your spiritual certificate.'],
+ s2_h:['भगवान और जप लक्ष्य चुनें','Choose Deity & Jap Goal'],
+ s2_p:['नाम लिखें, सबसे मिलते-जुलते 3 नाम दिखेंगे। या अपना नाम लिखें या बोलें।','Type to see the top 3 closest matches, or enter / speak your own.'],
+ s3_h:['जप की संख्या चुनें','Choose your count'],
+ s3_p:['कोई संख्या चुनें, या अपनी संख्या लिखें।','Pick a number, or enter your own.'],
+ cert_sub:['जप पूरा हुआ','Chant complete'], cert_h:['आपका प्रमाण पत्र','Your certificate'],
+ ph_search:['जैसे: ram, krishna, शिव','e.g. ram, krishna, शिव'],
+ tag:['सनातन जप साथी','Sanatan chant companion'],
+ theme:['थीम','Theme'], lang:['EN','हिं'],
+ s1_sub:['चरण 1','Step 1'], s1_h:['आपका शुभ नाम?','Your good name?'],
+ s1_p:['प्रमाण पत्र पर यही नाम लिखा जाएगा। खाली छोड़ें तो "भक्त" लिखा जाएगा।','This name goes on your certificate. Leave it blank and it reads "Bhakt".'],
+ ph_name:['जैसे: Akshaet Shukla','e.g. Akshaet Shukla'],
+ next:['आगे बढ़ें','Next'], back:['पीछे','Back'], choose:['चुनें','Choose'], start:['जप शुरू करें','Start chanting'],
+ s2_sub:['चरण 2','Step 2'], s2_h:['किस भगवान का नाम जपेंगे?','Whose name will you chant?'],
+ s2_p:['नाम लिखना शुरू करें। सबसे मिलते-जुलते 3 नाम दिखेंगे, spelling कैसी भी हो।','Start typing. The closest 3 names appear, whatever the spelling.'],
+ ph_search:['जैसे: ram, krishna, शिव','e.g. ram, krishna, शिव'],
+ no_match:['कोई नाम नहीं मिला। नीचे से अपना नाम लिखें या बोलें।','No match. Type or say your own name below.'],
+ or:['या अपना नाम दें','Or add your own'],
+ own_type:['खुद लिखें','Type my own'], own_voice:['बोलकर दें','Say it instead'],
+ own_ph:['अपना नाम / मंत्र लिखें','Type your name or chant'],
+ voice_use:['यही नाम लें','Use this name'], voice_again:['फिर से बोलें','Say again'], voice_close:['बंद करें','Close'],
+ none_heard:['अभी कुछ नहीं सुना','Nothing heard yet'],
+ s3_sub:['चरण 3','Step 3'], s3_h:['कितनी बार जपेंगे?','How many repetitions?'],
+ s3_p:['कोई संख्या चुनें, या अपनी संख्या लिखें।','Pick a number, or enter your own.'],
+ custom_count:['अपनी संख्या','Your own number'], custom_ph:['जैसे 216','e.g. 216'],
+ target:['लक्ष्य','Target'], of:['जप','chants'],
+ listening:['सुन रहा हूँ… बोलते रहिए','Listening… keep chanting'],
+ paused:['माइक रुका है','Mic is paused'],
+
+ unsupported:['इस ब्राउज़र में voice recognition उपलब्ध नहीं है। Android पर Chrome में खोलें।','Voice recognition is unavailable in this browser. Open it in Chrome on Android.'],
+ denied:['माइक की अनुमति ब्लॉक है। Chrome में साइट की Microphone permission को Allow करें।','Microphone permission is blocked. Set this site’s Microphone permission to Allow in Chrome.'],
+ httpsHelp:['माइक के लिए वेबसाइट HTTPS पर खोलें। GitHub Pages का https लिंक इस्तेमाल करें।','Microphone needs HTTPS. Open the secure GitHub Pages https link.'],
+ noDevice:['माइक नहीं मिला। फोन की microphone setting और connected devices जांचें।','No microphone was found. Check your device microphone and connected devices.'],
+ network:['Voice service का network connection नहीं बन पाया। Internet चालू करके फिर कोशिश करें।','The speech service could not connect. Check your internet and try again.'],
+ noSpeech:['आवाज़ साफ़ नहीं मिली। माइक के पास सामान्य आवाज़ में दोबारा बोलें।','No clear speech was detected. Speak normally near the microphone and try again.'],
+ genericMic:['माइक शुरू नहीं हो पाया। पेज refresh करके permission दोबारा Allow करें।','The microphone could not start. Refresh the page and allow permission again.'],
+ preparing:['माइक की अनुमति जांच रहे हैं…','Checking microphone permission…'],
+ micHelp:['Chrome address bar के पास साइट सेटिंग खोलें → Permissions → Microphone → Allow करें। फिर पेज refresh करें।','Open site settings beside the Chrome address bar → Permissions → Microphone → Allow, then refresh the page.'],
+ micTip:['गिनती तभी बढ़ेगी जब चुना हुआ मंत्र आवाज़ में पहचाना जाएगा।','The count increases only when the selected chant is recognized in speech.'],
+ pause:['रोकें','Pause'], resume:['फिर शुरू करें','Resume'],
+ reset:['दोबारा शुरू','Reset'], reset_confirm:['पक्का? फिर दबाएँ','Sure? Tap again'],
+ cert_sub:['जप पूरा हुआ','Chant complete'], cert_h:['आपका प्रमाण पत्र','Your certificate'],
+ cert_open:['प्रमाण पत्र खोलें / सेव करें','Open / save certificate'],
+ share:['शेयर करें','Share'], whatsapp:['WhatsApp पर भेजें','Send on WhatsApp'],
+ copy:['संदेश कॉपी करें','Copy message'], copied:['कॉपी हो गया','Copied'], copy_fail:['कॉपी नहीं हो सका','Could not copy'],
+ new:['नया जप शुरू करें','Start a new chant'],
+ defName:['भक्त','Bhakt'],
+ step:['चरण','Step'], lbl:[['नाम','भगवान','संख्या','जप'],['Name','Deity','Count','Chant']],
+ counted:['गिनती हुई','Counted'], heard:['सुना','Heard'], shared:['शेयर विंडो खुली','Share window opened']
+};
+function t(k){const v=T[k];return v?v[S.lang==='hi'?0:1]:k}
+
+/* ---------- state ---------- */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition||null;
+const S={lang:'hi',theme:'day',screen:'name',name:'',deity:null,target:0,count:0,phase:'idle',chantW:[],cert:null,certUrl:null,resetArmed:false};
+let buf=[], rec=null, wantMic=false, micDenied=false, micStream=null, micBusy=false, micStatus='', hFinal=()=>{}, hInterim=()=>{}, capText='';
+
+function save(){try{localStorage.setItem('naamjap',JSON.stringify({lang:S.lang,theme:S.theme}))}catch(e){}}
+function toast(msg){const el=$('#toast');el.textContent=msg;el.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>el.classList.remove('show'),2400)}
+
+/* ---------- microphone: permission preflight + speech recognition ---------- */
+function stopMicTracks(){
+  if(micStream){ micStream.getTracks().forEach(track=>track.stop()); micStream=null; }
+}
+function createRec(){
+  const r=new SR();
+  r.continuous=true;
+  r.interimResults=true;
+  r.maxAlternatives=3;
+  r.lang=S.lang==='hi'?'hi-IN':'en-IN';
+  r.onresult=e=>{
+    let interim='';
+    for(let i=e.resultIndex;i<e.results.length;i++){
+      const res=e.results[i];
+      const txt=(res[0]&&res[0].transcript||'').trim();
+      if(res.isFinal && txt) hFinal(txt);
+      else if(txt) interim+=(interim?' ':'')+txt;
+    }
+    hInterim(interim);
+  };
+  r.onerror=e=>{
+    const code=e.error||'unknown';
+    if(code==='not-allowed'||code==='service-not-allowed'){
+      micDenied=true; wantMic=false; micStatus='denied'; stopMicTracks();
+    }else if(code==='audio-capture'){
+      wantMic=false; micStatus='noDevice'; stopMicTracks();
+    }else if(code==='network'){
+      wantMic=false; micStatus='network'; stopMicTracks();
+    }else if(code==='no-speech'){
+      micStatus='noSpeech';
+    }else if(code==='aborted'){
+      // Normal when the user pauses or navigates away.
+    }else{
+      micStatus='generic';
+    }
+    micUI();
+  };
+  r.onstart=()=>{ micStatus='listening'; micUI(); };
+  r.onend=()=>{
+    rec=null;
+    if(wantMic && !micDenied){
+      setTimeout(()=>{ if(wantMic&&!rec) startRec(); },450);
+    }else{
+      micUI();
+    }
+  };
+  rec=r;
+  try{ r.start(); }
+  catch(err){ rec=null; wantMic=false; micStatus='generic'; micUI(); }
+}
+function startRec(){
+  if(!SR || !wantMic || rec) return;
+  createRec();
+}
+async function micStart(){
+  if(micBusy) return;
+  if(!SR){ micStatus='unsupported'; micUI(); return; }
+  if(!window.isSecureContext || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){
+    micStatus='https'; wantMic=false; micUI(); return;
+  }
+  micBusy=true;
+  micStatus='preparing';
+  micDenied=false;
+  micUI();
+  try{
+    // Ask for microphone access explicitly from the user's button tap.
+    if(!micStream){
+      micStream=await navigator.mediaDevices.getUserMedia({
+        audio:{ echoCancellation:true, noiseSuppression:true, autoGainControl:true },
+        video:false
+      });
+    }
+    // Permission is now granted. Release this probe stream so the speech engine can open the mic cleanly.
+    stopMicTracks();
+    wantMic=true;
+    micStatus='ready';
+    startRec();
+  }catch(err){
+    wantMic=false;
+    micDenied=(err && (err.name==='NotAllowedError'||err.name==='SecurityError'));
+    micStatus=micDenied?'denied':(err&&err.name==='NotFoundError'?'noDevice':'generic');
+    stopMicTracks();
+  }finally{
+    micBusy=false;
+    micUI();
+  }
+}
+function micStop(){
+  wantMic=false;
+  if(rec){ try{rec.stop()}catch(e){} rec=null; }
+  stopMicTracks();
+  if(!micDenied) micStatus='paused';
+  micUI();
+}
+function micUI(){
+  const dot=$('#micDot'), txt=$('#micTxt'), help=$('#micHelp');
+  let message='';
+  if(!SR){ message=t('unsupported'); }
+  else if(micStatus==='https'){ message=t('httpsHelp'); }
+  else if(micStatus==='denied'||micDenied){ message=t('denied'); }
+  else if(micStatus==='noDevice'){ message=t('noDevice'); }
+  else if(micStatus==='network'){ message=t('network'); }
+  else if(micStatus==='noSpeech'){ message=t('noSpeech'); }
+  else if(micStatus==='generic'){ message=t('genericMic'); }
+  else if(micBusy||micStatus==='preparing'){ message=t('preparing'); }
+  else if(wantMic){ message=t('listening'); }
+  else { message=t('paused'); }
+  txt.textContent=message;
+  dot.className='dot'+(wantMic&&!micBusy?' live':'');
+  if(help){
+    help.textContent=(micStatus==='denied'||micDenied||micStatus==='https'||micStatus==='noDevice'||micStatus==='network'||micStatus==='generic')
+      ? t('micHelp') : t('micTip');
+    help.classList.toggle('warn',!!(micDenied||['https','noDevice','network','generic'].includes(micStatus)));
+  }
+  const pause=$('#pauseBtn');
+  if(pause) pause.textContent=wantMic?t('pause'):t('resume');
+  const cd=$('#capDot'), cm=$('#capMic');
+  if(cd&&cm){
+    cm.textContent=message;
+    cd.className='dot'+(wantMic&&!micBusy?' live':'');
+  }
+}
+
+/* ---------- counting ---------- */
+function onCountFinal(txt){
+  if(S.phase!=='counting') return;
+  $('#liveTxt').textContent=txt;
+  const ws=wordsOf(txt); if(!ws.length) return;
+  buf.push(...ws);
+  const n=S.chantW.length; let i=0, found=0;
+  while(i+n<=buf.length){
+    let ok=true; for(let k=0;k<n;k++){ if(buf[i+k]!==S.chantW[k]){ok=false;break} }
+    if(ok){found++;i+=n} else i++;
+  }
+  buf=buf.slice(i);
+  if(found){
+    S.count=Math.min(S.count+found,S.target);
+    paintRing(true);
+    if(S.count>=S.target) finish();
+  }
+}
+function showLive(txt){ if(S.phase==='counting') $('#liveTxt').textContent=txt }
+function paintRing(pop){
+  const C=2*Math.PI*88, p=S.target?S.count/S.target:0;
+  const pr=$('#prog'); pr.style.strokeDasharray=C; pr.style.strokeDashoffset=C*(1-p);
+  const c=$('#cnt'); c.textContent=S.count;
+  if(pop){ c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop') }
+  $('#ofTxt').textContent=`${t('target')}: ${S.target} ${t('of')}`;
+}
+function startCounter(){
+  micStatus=''; micDenied=false;
+  S.count=0; S.phase='counting'; buf=[]; S.chantW=wordsOf(S.deity.chant);
+  $('#ctrChant').textContent=S.deity.chant;
+  $('#liveTxt').textContent='';
+  hFinal=onCountFinal; hInterim=showLive;
+  paintRing(false); go('counter'); micStart();
+}
+function resetCount(){
+  S.count=0; buf=[]; $('#liveTxt').textContent=''; paintRing(false);
+}
+function finish(){
+  S.phase='done'; micStop();
+  setTimeout(async()=>{ await buildCert(); go('cert'); confetti(); },1200);
+}
+
+/* ---------- certificate ---------- */
+function fitSize(g,text,maxW,size,face){
+  let s=size; do{ g.font=face(s); if(g.measureText(text).width<=maxW) break; s-=4 }while(s>24);
+  return s;
+}
+function arcText(g,txt,cx,cy,r,step){
+  const chars=Array.from(txt), start=-step*(chars.length-1)/2;
+  chars.forEach((ch,i)=>{ g.save(); g.translate(cx,cy); g.rotate(start+i*step); g.fillText(ch,0,-r); g.restore() });
+}
+async function drawCert(){
+  const W=1800,H=1273,c=document.createElement('canvas');
+  c.width=W;c.height=H;
+  const g=c.getContext('2d');
+  try{
+    await Promise.all([
+      document.fonts.load('700 100px "Cinzel"'),
+      document.fonts.load('700 100px "Noto Sans Devanagari"'),
+      document.fonts.load('500 40px "Plus Jakarta Sans"')
+    ]);
+  }catch(e){}
+  const who=S.name||t('defName'), chant=S.deity.chant, n=S.count;
+  const hi=S.lang==='hi';
+  const copy=hi?{
+    title:'भक्ति प्रमाण पत्र',
+    presented:'NAAMJAPWEB की ओर से सादर प्रस्तुत',
+    description:'पवित्र नाम-जप श्रद्धा से पूर्ण करने हेतु',
+    total:`कुल जप: ${n} बार`,
+    date:`दिनांक: ${new Date().toLocaleDateString('hi-IN',{day:'2-digit',month:'short',year:'numeric'})}, ${new Date().toLocaleTimeString('hi-IN',{hour:'2-digit',minute:'2-digit'})}`,
+    seal:'✓ प्रमाणित भक्ति साधना'
+  }:{
+    title:'CERTIFICATE OF DEVOTION',
+    presented:'PROUDLY PRESENTED BY NAAMJAPWEB TO',
+    description:'For faithfully completing the sacred voice chanting of:',
+    total:`TOTAL JAP: ${n} TIMES`,
+    date:`Date: ${new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'})}, ${new Date().toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'})}`,
+    seal:'✓ VERIFIED SPIRITUAL SEAL'
+  };
+  const sacredFont=hi?'"Noto Sans Devanagari"':'"Cinzel"';
+  const now=new Date();
+  const date=now.toLocaleDateString(S.lang==='hi'?'hi-IN':'en-IN',{day:'2-digit',month:'short',year:'numeric'});
+  const time=now.toLocaleTimeString(S.lang==='hi'?'hi-IN':'en-IN',{hour:'2-digit',minute:'2-digit'});
+  const fit=(text,maxW,size,font)=>fitSize(g,text,maxW,size,sz=>`${font} ${sz}px`);
+  // Warm ivory parchment with a soft golden centre.
+  const bg=g.createLinearGradient(0,0,W,H);
+  bg.addColorStop(0,'#fffaf0');bg.addColorStop(.48,'#fff6e3');bg.addColorStop(1,'#f5e6c8');
+  g.fillStyle=bg;g.fillRect(0,0,W,H);
+  const glow=g.createRadialGradient(W/2,H/2,90,W/2,H/2,850);
+  glow.addColorStop(0,'rgba(255,255,255,.9)');glow.addColorStop(1,'rgba(255,255,255,0)');
+  g.fillStyle=glow;g.fillRect(0,0,W,H);
+  // Full circular sacred geometry (Flower-of-Life inspired), safely inside the frame.
+  g.save();
+  g.translate(W/2,650);
+  g.strokeStyle='rgba(177,132,55,.10)';
+  g.lineWidth=2.4;
+  const R=112;
+  // Outer circular rings.
+  [R*1.72,R*2.72].forEach(rad=>{g.beginPath();g.arc(0,0,rad,0,Math.PI*2);g.stroke()});
+  // Seven-circle flower: centre plus six surrounding circles.
+  g.beginPath();g.arc(0,0,R,0,Math.PI*2);g.stroke();
+  for(let k=0;k<6;k++){
+    const a=Math.PI/3*k;
+    g.beginPath();g.arc(Math.cos(a)*R,Math.sin(a)*R,R,0,Math.PI*2);g.stroke();
+  }
+  // Twelve outer petals, arranged symmetrically around the same centre.
+  for(let k=0;k<12;k++){
+    const a=Math.PI/6*k;
+    g.beginPath();g.arc(Math.cos(a)*R*2,Math.sin(a)*R*2,R,0,Math.PI*2);g.stroke();
+  }
+  // Decorative inner circle and radial dots.
+  g.beginPath();g.arc(0,0,42,0,Math.PI*2);g.stroke();
+  for(let k=0;k<24;k++){
+    const a=Math.PI/12*k, rr=R*2.45;
+    g.beginPath();g.arc(Math.cos(a)*rr,Math.sin(a)*rr,4,0,Math.PI*2);g.stroke();
+  }
+  g.restore();
+  // Double ornamental frame.
+  g.strokeStyle='#a95a16';g.lineWidth=15;g.strokeRect(34,34,W-68,H-68);
+  g.strokeStyle='#d59a43';g.lineWidth=4;g.strokeRect(60,60,W-120,H-120);
+  g.strokeStyle='rgba(169,90,22,.7)';g.lineWidth=2;g.strokeRect(78,78,W-156,H-156);
+  // Four corner medallions.
+  for(const [x,y] of [[56,56],[W-56,56],[56,H-56],[W-56,H-56]]){
+    g.fillStyle='#a95a16';g.beginPath();g.arc(x,y,17,0,Math.PI*2);g.fill();
+    g.fillStyle='#f8dfaa';g.beginPath();g.arc(x,y,7,0,Math.PI*2);g.fill();
+  }
+  // Om emblem.
+  g.save();g.translate(W/2,190);
+  g.shadowColor='rgba(163,80,10,.2)';g.shadowBlur=18;
+  g.fillStyle='#e87508';g.beginPath();g.arc(0,0,68,0,Math.PI*2);g.fill();
+  g.shadowBlur=0;g.strokeStyle='#f5c45d';g.lineWidth=6;g.beginPath();g.arc(0,0,58,0,Math.PI*2);g.stroke();
+  g.fillStyle='#fff8e9';g.font='700 82px "Noto Sans Devanagari"';g.textAlign='center';g.textBaseline='middle';g.fillText('ॐ',0,4);
+  g.restore();
+  g.textAlign='center';g.textBaseline='alphabetic';
+  // Main title and presenter line — fully localized.
+  g.fillStyle='#71301c';
+  const title=copy.title;
+  const titleFont=hi?'700 "Noto Sans Devanagari"':'700 "Cinzel"';
+  g.font=`${fit(title,1450,hi?92:94,titleFont)}px ${sacredFont}`;
+  g.fillText(title,W/2,360);
+  g.fillStyle='#a45b2a';
+  const presentedFont=hi?'700 "Noto Sans Devanagari"':'700 "Plus Jakarta Sans"';
+  g.font=`${fit(copy.presented,1450,hi?40:35,presentedFont)}px ${hi?'"Noto Sans Devanagari"':'"Plus Jakarta Sans"'}`;
+  g.fillText(copy.presented,W/2,430);
+  // Recipient name.
+  const nameFont=hi?'700 "Noto Sans Devanagari"':'700 "Cinzel"';
+  const nameSize=fit(who,1260,112,nameFont);
+  g.fillStyle='#321b13';g.font=`${nameSize}px ${hi?'"Noto Sans Devanagari"':'"Cinzel"'}`;
+  g.fillText(who,W/2,570);
+  g.strokeStyle='#c28b3c';g.lineWidth=3;g.beginPath();g.moveTo(390,606);g.lineTo(1410,606);g.stroke();
+  // Award description.
+  g.fillStyle='#624334';
+  const descFont=hi?'500 "Noto Sans Devanagari"':'500 "Plus Jakarta Sans"';
+  g.font=`${fit(copy.description,1450,hi?43:37,descFont)}px ${hi?'"Noto Sans Devanagari"':'"Plus Jakarta Sans"'}`;
+  g.fillText(copy.description,W/2,700);
+  // Mantra / selected custom text.
+  const mantraText=`“ ${chant} ”`;
+  const mantraFont=hi?'700 "Noto Sans Devanagari"':'700 "Cinzel"';
+  const mantraSize=fit(mantraText,1390,hi?82:78,mantraFont);
+  g.fillStyle='#c65318';g.font=`${mantraSize}px ${hi?'"Noto Sans Devanagari"':'"Cinzel"'}`;
+  g.fillText(mantraText,W/2,815);
+  // Jap total plaque.
+  const plaqueText=copy.total;
+  const plaqueFont=hi?'700 "Noto Sans Devanagari"':'700 "Plus Jakarta Sans"';
+  g.font=`${fit(plaqueText,1050,hi?53:48,plaqueFont)}px ${hi?'"Noto Sans Devanagari"':'"Plus Jakarta Sans"'}`;
+  const plaqueW=Math.max(540,g.measureText(plaqueText).width+100);
+  g.fillStyle='rgba(238,190,104,.17)';g.strokeStyle='#b77a28';g.lineWidth=3;
+  g.beginPath();g.roundRect((W-plaqueW)/2,870,plaqueW,96,4);g.fill();g.stroke();
+  g.fillStyle='#3e281b';g.textBaseline='middle';g.fillText(plaqueText,W/2,918);g.textBaseline='alphabetic';
+  // Footer details: no certificate ID.
+  g.textAlign='left';g.fillStyle='#76513a';
+  const dateFont=hi?'600 "Noto Sans Devanagari"':'600 "Plus Jakarta Sans"';
+  g.font=`${fit(copy.date,760,hi?27:27,dateFont)}px ${hi?'"Noto Sans Devanagari"':'"Plus Jakarta Sans"'}`;
+  g.fillText(copy.date,110,1155);
+  g.textAlign='right';g.fillStyle='#71301c';g.font='italic 700 35px "Cinzel"';
+  g.fillText('NAAMJAPWEB.GITHUB.IO',1690,1155);
+  // Verified spiritual seal.
+  g.textAlign='right';g.fillStyle='#43845a';
+  const sealFont=hi?'700 "Noto Sans Devanagari"':'700 "Plus Jakarta Sans"';
+  g.font=`${fit(copy.seal,760,hi?26:24,sealFont)}px ${hi?'"Noto Sans Devanagari"':'"Plus Jakarta Sans"'}`;
+  g.fillText(copy.seal,1690,1200);
+  return c;
+}
+
+async function buildCert(){
+  const c=await drawCert();
+  S.cert=c;
+  const blob=await new Promise(res=>c.toBlob(res,'image/png'));
+  if(S.certUrl) URL.revokeObjectURL(S.certUrl);
+  S.certUrl=URL.createObjectURL(blob); S.certBlob=blob;
+  c.style.width='100%';
+  $('#certBox').replaceChildren(c);
+  $('#certLink').href=S.certUrl;
+  $('#certLink').download='naam-jap-certificate.png';
+}
+function shareText(){
+  const who=S.name||t('defName'), ch=S.deity.chant, n=S.target, url='https://naamjapweb.github.io';
+  return S.lang==='hi'
+    ? `${who} ने "${ch}" का ${n} बार जप पूरा किया। आप भी करें: ${url}`
+    : `${who} completed ${n} repetitions of "${ch}" on Naam Jap. Join in: ${url}`;
+}
+async function shareCert(){
+  const text=shareText(), file=S.certBlob?new File([S.certBlob],'naam-jap-certificate.png',{type:'image/png'}):null;
+  try{
+    if(navigator.share){
+      const data={title:'Naam Jap',text};
+      if(file && navigator.canShare && navigator.canShare({files:[file]})) data.files=[file];
+      await navigator.share(data); return;
+    }
+  }catch(e){ if(e&&e.name==='AbortError') return }
+  copyText(text);
+}
+function copyText(txt){
+  const ta=document.createElement('textarea'); ta.value=txt; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select(); let ok=false;
+  try{ ok=document.execCommand('copy') }catch(e){}
+  ta.remove();
+  toast(ok?t('copied'):t('copy_fail'));
+}
+function confetti(){
+  const cols=['#ffb347','#f5c451','#d9480f','#8a1c2b','#ffffff','#b8860b'];
+  for(let i=0;i<60;i++){
+    const b=document.createElement('span'); b.className='bit';
+    b.style.left=Math.random()*100+'vw'; b.style.background=cols[i%cols.length];
+    b.style.animationDelay=(Math.random()*0.6)+'s'; b.style.transform=`rotate(${Math.random()*360}deg)`;
+    document.body.appendChild(b); setTimeout(()=>b.remove(),3800);
+  }
+}
+
+/* ---------- navigation & UI ---------- */
+const ORDER=['name','deity','count','counter','cert'];
+function go(id){
+  if(S.screen==='counter' && id!=='counter'){ micStop(); S.phase='idle' }
+  S.screen=id;
+  $('#appShell')?.classList.toggle('certificate-mode',id==='cert');
+  $$('.screen').forEach(s=>s.classList.toggle('on',s.id==='s-'+id));
+  const idx=ORDER.indexOf(id);
+  $$('.step-btn').forEach((b,i)=>{ b.classList.toggle('active',i===idx); b.classList.toggle('done',i<idx); b.disabled=i>idx; });
+  window.scrollTo(0,0);
+  if(id==='counter') micUI();
+}
+function applyLang(){
+  document.documentElement.lang=S.lang==='hi'?'hi':'en';
+  $$('[data-k]').forEach(el=>el.textContent=t(el.dataset.k));
+  $$('[data-kp]').forEach(el=>el.placeholder=t(el.dataset.kp));
+  $('#langBtn').textContent=S.lang==='hi'?'EN / हिं':'हिं / EN';
+  renderChip(); renderResults(); applyTheme();
+  go(S.screen); paintRing(false); micUI();
+}
+function applyTheme(){
+  document.documentElement.dataset.theme=S.theme;
+  $('#icoSun').classList.toggle('hidden',S.theme==='day');
+  $('#icoMoon').classList.toggle('hidden',S.theme==='night');
+  $('#themeLabel').textContent=t(S.theme);
+}
+function renderResults(){
+  const box=$('#results'); box.innerHTML='';
+  const qs=wordsOf($('#search').value).join('');
+  $('#noMatch').classList.add('hidden');
+  if(!qs) return;
+  const rq=romanize($('#search').value).toLowerCase().replace(/[^a-z ]/g,'').trim();
+  const rawD=d=>Math.min(...d.raw.map(r=>lev(rq,r.slice(0,rq.length))));
+  const hits=DEITIES.map(d=>({d,s:scoreDeity(d,qs)})).filter(x=>x.s<Infinity)
+    .sort((a,b)=>a.s-b.s||rawD(a.d)-rawD(b.d)||a.d.en.length-b.d.en.length).slice(0,3);
+  hits.forEach(({d})=>{
+    const b=document.createElement('button'); b.type='button'; b.className='deity-chip';
+    b.innerHTML='<span class="hi"></span><span class="en"></span>';
+    b.querySelector('.hi').textContent=d.hi; b.querySelector('.en').textContent=d.en;
+    b.onclick=()=>chooseDeity({hi:d.hi,en:d.en,chant:d.chant});
+    box.appendChild(b);
+  });
+  if(!hits.length) $('#noMatch').classList.remove('hidden');
+}
+function renderChip(){
+  const wrap=$('#chipWrap');
+  if(S.deity){ wrap.classList.remove('hidden'); $('#chipName').textContent=(S.deity.hi&&S.deity.hi!==S.deity.en)?`${S.deity.hi} • ${S.deity.en}`:S.deity.en }
+  else wrap.classList.add('hidden');
+  $('#toCount').disabled=!S.deity;
+}
+function chooseDeity(d){
+  S.deity=d; renderChip();
+  $('#ownBox').classList.add('hidden'); closeVoice();
+  $('#search').value=''; $('#results').innerHTML=''; $('#noMatch').classList.add('hidden');
+  // Reflect the exact custom text in the selected preview before moving to the next step.
+  if(d.customText) $('#chipName').textContent=d.chant;
+}
+function openVoice(){
+  $('#voiceBox').classList.remove('hidden'); $('#ownBox').classList.add('hidden');
+  capText=''; showCap();
+  hFinal=txt=>{ capText=(capText+' '+txt).trim(); showCap() };
+  hInterim=txt=>{ $('#capLive').textContent=(capText+' '+txt).trim() };
+  micStart();
+}
+function closeVoice(){ $('#voiceBox').classList.add('hidden'); micStop(); hFinal=()=>{}; hInterim=()=>{}; }
+function showCap(){
+  $('#capText').textContent=capText||t('none_heard');
+  $('#capLive').textContent='';
+  $('#capUse').disabled=!capText;
+}
+function setCount(n){
+  S.target=n;
+  $$('#presets .num').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));
+  $('#toCounter').disabled=!n;
+}
+
+/* ---------- wiring ---------- */
+$('#langBtn').onclick=()=>{ S.lang=S.lang==='hi'?'en':'hi'; save(); applyLang() };
+$('#themeBtn').onclick=()=>{ S.theme=S.theme==='day'?'night':'day'; save(); applyTheme() };
+$('#toDeity').onclick=()=>{ S.name=$('#nameIn').value.trim(); go('deity') };
+$('#search').addEventListener('input',renderResults);
+$('#search').addEventListener('keydown',e=>{ if(e.key==='Enter'){ const f=$('#results .opt'); if(f) f.click() } });
+$('#chip').onclick=()=>{ S.deity=null; renderChip() };
+$('#ownOpen').onclick=()=>{ closeVoice(); $('#ownBox').classList.remove('hidden'); $('#ownIn').focus() };
+$('#ownSave').onclick=()=>{
+  const v=$('#ownIn').value.trim();
+  if(v){
+    chooseDeity({hi:v,en:v,chant:v,customText:true});
+    $('#ownIn').value='';
+    toast(S.lang==='hi'?'आपका चुना हुआ मंत्र तैयार है':'Your custom chant is selected');
+  }
+};
+$('#ownIn').addEventListener('keydown',e=>{ if(e.key==='Enter') $('#ownSave').click() });
+$('#voiceOpen').onclick=()=>{ if(!SR){ toast(t('unsupported')); return } openVoice() };
+$('#capAgain').onclick=()=>{ capText=''; showCap(); micStart() };
+$('#capUse').onclick=()=>{ if(capText) chooseDeity({hi:capText,en:capText,chant:capText}) };
+$('#capClose').onclick=()=>closeVoice();
+$('#toCount').onclick=()=>go('count');
+$$('#presets .num').forEach(b=>b.onclick=()=>setCount(+b.dataset.n));
+$('#numSet').onclick=()=>{ const v=parseInt($('#numIn').value,10); if(v>=1&&v<=100000){ setCount(v); $('#numIn').value='' } else toast(t('custom_ph')) };
+$('#toCounter').onclick=()=>{ if(S.target&&S.deity) startCounter() };
+$('#pauseBtn').onclick=()=>{ if(!SR) return; wantMic?micStop():micStart() };
+$('#resetBtn').onclick=e=>{
+  const b=e.currentTarget;
+  if(!S.resetArmed){ S.resetArmed=true; b.textContent=t('reset_confirm'); setTimeout(()=>{S.resetArmed=false;b.textContent=t('reset')},2500); return }
+  S.resetArmed=false; b.textContent=t('reset'); resetCount();
+};
+$('#shareBtn').onclick=shareCert;
+$('#waBtn').onclick=()=>window.open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank','noopener');
+$('#copyBtn').onclick=()=>copyText(shareText());
+$('#newBtn').onclick=()=>{ S.deity=null; S.target=0; S.count=0; S.phase='idle'; renderChip(); setCount(0); $$('#presets .num').forEach(b=>b.classList.remove('on')); go('deity') };
+$$('.step-btn').forEach((b,i)=>b.onclick=()=>{ if(i<ORDER.indexOf(S.screen)) go(ORDER[i]) });
+$$('[data-go]').forEach(b=>b.onclick=()=>{
+  const to=b.dataset.go;
+  if(to==='count' && S.screen==='counter'){ micStop(); S.phase='idle' }
+  go(to);
+});
+
+/* ---------- start ---------- */
+try{ const p=JSON.parse(localStorage.getItem('naamjap')||'{}'); if(p.lang) S.lang=p.lang; if(p.theme) S.theme=p.theme }catch(e){}
+applyTheme(); applyLang(); go('name');
+
+  </script>
+ </body>
+</html>
